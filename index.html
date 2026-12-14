@@ -1,102 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>sarangvehale — Projects</title>
-  <style>
-    :root {
-      --bg: #f9f9f7; --fg: #1a1a18; --muted: #6b6b67;
-      --accent: #1a6cf5; --card: #fff; --border: #e3e2dd;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141412; --fg: #e8e7e2; --muted: #888882;
-        --accent: #5b9bfa; --card: #1e1e1b; --border: #2e2e2b;
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, sans-serif;
-      background: var(--bg); color: var(--fg);
-      min-height: 100vh; padding: 4rem 1.5rem;
-    }
-    .container { max-width: 680px; margin: 0 auto; }
-    h1 { font-size: 1.6rem; font-weight: 600; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 2.5rem; }
-    .grid { display: grid; gap: 0.75rem; }
-    .card {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1rem 1.25rem;
-      text-decoration: none; color: inherit;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
-    }
-    .card-name { font-size: 1rem; font-weight: 500; }
-    .card-url { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .arrow { color: var(--muted); font-size: 1.1rem; }
-    .card:hover .arrow { color: var(--accent); }
-    .empty { color: var(--muted); font-size: 0.95rem; }
-    .updated {
-      margin-top: 3rem; font-size: 0.8rem;
-      color: var(--muted); text-align: center;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Sarang Vehale: one day with things I've built</title>
+<meta name="description" content="Tools and apps by Sarang Vehale, shown as one day of using them.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="day.css">
+<link rel="stylesheet" href="workshop.css">
 </head>
 <body>
-  <div class="container">
-    <h1>sarangvehale</h1>
-    <p class="subtitle">GitHub Pages projects</p>
-    <div class="grid" id="grid">
-      <p class="empty">Loading…</p>
+<header><b>知 sarang vehale</b><a href="#tools">tools</a><a href="https://sarangvehale.github.io/portfolio/">portfolio</a><a href="https://github.com/SarangVehale">github</a></header>
+
+<section class="clock">
+  <div class="top">
+    <h1>one day with<br>things i've built<i>.</i></h1>
+    <div class="now">
+      <canvas id="digits" width="340" height="90" role="img" aria-label="Time of day"></canvas>
+      <p id="say"></p>
     </div>
-    <p class="updated" id="updated"></p>
   </div>
+  <div class="dial">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <p class="hint">drag the line, or click a building</p>
+    <input id="t" type="range" min="0" max="1439" step="1" value="360" aria-label="Time of day. Drag to move through the day">
+    <b id="here">you</b>
+  </div>
+  <div class="hours">
+    <button data-go="440">07:20 briefing</button>
+    <button data-go="550">09:10 mail</button>
+    <button data-go="672">11:12 focus</button>
+    <button data-go="1340">22:20 reading</button>
+    <button id="mine"><canvas width="24" height="24" aria-hidden="true"></canvas><span>your time</span></button>
+    <button id="play" aria-pressed="false"><canvas width="48" height="24" aria-hidden="true"></canvas><span>play the day</span></button>
+  </div>
+</section>
 
-  <script>
-    async function load() {
-      const grid = document.getElementById('grid');
+<main>
+  <article id="hermes" data-go="440">
+    <div class="stage">
+      <div class="sheet">
+        <h3>Morning briefing <span class="stamp"></span></h3>
+        <ol class="feed">
+          <li><b>Release</b>Still 2.5.0</li>
+          <li><b>Release</b>BookCubby 0.12.20, test build</li>
+          <li><b>Papers</b>Two new on quantum information</li>
+          <li><b>Email</b>Three things need you</li>
+          <li><b>Tasks</b>Form due on Friday</li>
+        </ol>
+      </div>
+    </div>
+    <a href="https://sarangvehale.github.io/hermes-morning-run/"><h2>hermes morning run</h2><p>Gathers the morning's feeds and writes one briefing into your notes</p><small>illustration with sample items</small></a>
+  </article>
+  <article id="inbox" data-go="525">
+    <div class="stage"><p class="idle">no mail yet</p><ul class="mail"></ul><p class="tally"></p></div>
+    <a href="https://github.com/SarangVehale/email-todolist"><h2>inbox agent</h2><p>Ranks your mail by what needs you. It never sends anything. In development</p><small>illustration with sample messages</small></a>
+  </article>
+  <article id="still" data-go="660">
+    <div class="stage"><button class="try" id="block"><canvas width="600" height="330" aria-hidden="true"></canvas><span>try a 25 second block</span></button></div>
+    <a href="https://sarangvehale.github.io/still-launcher/"><h2>still</h2><p>A home screen that opens only what you allowed until the block is done</p><small>illustration, not the app</small></a>
+  </article>
+  <article id="book" data-go="1290">
+    <div class="stage">
+      <button class="leaf big" id="turn" aria-label="Turn the page"><p></p><span>turn the page</span></button>
+      <div class="leaf small"><p></p></div>
+    </div>
+    <a href="https://sarangvehale.github.io/bookcubby/"><h2>bookcubby</h2><p>Stop on the big screen, carry on from the same line on your phone</p><small>illustration, not the app</small></a>
+  </article>
+</main>
 
-      try {
-        const res = await fetch('./repos.json?t=' + Date.now());
-        if (!res.ok) throw new Error('repos.json not found');
-
-        const repos = await res.json();
-
-        // Intentionally NOT falling back to live API —
-        // repos.json is the source of truth (only Pages-enabled repos).
-        if (!repos.length) {
-          grid.innerHTML = '<p class="empty">No active GitHub Pages projects found.</p>';
-        } else {
-          grid.innerHTML = repos.map(r => {
-            const url = `https://sarangvehale.github.io/${r.name}/`;
-            return `<a class="card" href="${url}" target="_blank" rel="noopener">
-              <div>
-                <div class="card-name">${r.name}</div>
-                <div class="card-url">${url}</div>
-              </div>
-              <span class="arrow" aria-hidden="true">↗</span>
-            </a>`;
-          }).join('');
-        }
-
-        const lastMod = res.headers.get('last-modified');
-        if (lastMod) {
-          document.getElementById('updated').textContent =
-            'Last updated ' + new Date(lastMod).toLocaleDateString('en', { dateStyle: 'medium' });
-        }
-
-      } catch (e) {
-        grid.innerHTML = '<p class="empty">Could not load projects. Try refreshing.</p>';
-        console.error(e);
-      }
-    }
-
-    load();
-  </script>
+<section class="under" id="tools">
+  <canvas class="soil" height="96" aria-hidden="true"></canvas>
+  <div class="head"><h2>below the street<i>.</i></h2><p>The workshop, where the tools live. Press a machine to run it. The pictures are illustrations</p></div>
+  <div class="bench"><div class="machine"><button type="button" data-scene="symveig" aria-label="Run the symveig illustration"><canvas width="320" height="192"></canvas><span>run</span></button><a href="https://github.com/sarang-kernel/symveig"><h3>symveig</h3><p>Guaranteed bounds for the eigenvalues of Hermitian matrices</p></a></div><div class="machine"><button type="button" data-scene="rdd" aria-label="Run the rdd illustration"><canvas width="320" height="192"></canvas><span>run</span></button><a href="https://github.com/sarang-kernel/rdd"><h3>rdd</h3><p>The dd disk tool rewritten in Rust</p></a></div><div class="machine"><button type="button" data-scene="dotman" aria-label="Run the dotman illustration"><canvas width="320" height="192"></canvas><span>run</span></button><a href="https://github.com/SarangVehale/dotman"><h3>dotman</h3><p>A terminal manager for dotfiles</p></a></div><div class="machine"><button type="button" data-scene="thin-client" aria-label="Run the thin-client illustration"><canvas width="320" height="192"></canvas><span>run</span></button><a href="https://github.com/SarangVehale/thin-client"><h3>thin-client</h3><p>An Arch Linux remote development server you can rebuild</p></a></div><div class="machine"><button type="button" data-scene="reconGram" aria-label="Run the reconGram illustration"><canvas width="320" height="192"></canvas><span>run</span></button><a href="https://github.com/SarangVehale/reconGram"><h3>reconGram</h3><p>Public-profile reconnaissance in Python</p></a></div><div class="machine"><button type="button" data-scene="map-this" aria-label="Run the map-this illustration"><canvas width="320" height="192"></canvas><span>run</span></button><a href="https://github.com/SarangVehale/map-this"><h3>map-this</h3><p>A crime-rate map built from scraped data</p></a></div></div>
+  <div class="head"><h2>the drawer<i>.</i></h2><p>Older things, kept</p></div>
+  <div class="chest"><a class="drawer d-scripts" href="https://github.com/SarangVehale/scripts"><span class="inside">Arch backup, KVM and other one-off shell scripts</span><span class="front"><b>scripts</b><i></i></span></a><a class="drawer d-ForensiForge" href="https://github.com/SarangVehale/ForensiForge"><span class="inside">A graphical installer for a set of forensic tools</span><span class="front"><b>ForensiForge</b><i></i></span></a><a class="drawer d-finance-footprint" href="https://github.com/SarangVehale/finance-footprint"><span class="inside">A web app that tracks income and expenses</span><span class="front"><b>finance-footprint</b><i></i></span></a><a class="drawer d-pingpulse" href="https://github.com/SarangVehale/pingpulse"><span class="inside">Measures download, upload and ping</span><span class="front"><b>pingpulse</b><i></i></span></a><a class="drawer d-gitNoodle" href="https://github.com/SarangVehale/gitNoodle"><span class="inside">Maps a repository and describes each file</span><span class="front"><b>gitNoodle</b><i></i></span></a><a class="drawer d-website-downloader" href="https://github.com/SarangVehale/website-downloader"><span class="inside">Saves a website and its assets as a zip</span><span class="front"><b>website-downloader</b><i></i></span></a><a class="drawer d-ModelCascade" href="https://github.com/SarangVehale/ModelCascade"><span class="inside">Pulls a list of Ollama models, with retries</span><span class="front"><b>ModelCascade</b><i></i></span></a><a class="drawer d-dance-linux" href="https://github.com/SarangVehale/dance-linux"><span class="inside">A command-line game for learning Linux</span><span class="front"><b>dance-linux</b><i></i></span></a><a class="drawer d-nvim-lua" href="https://github.com/SarangVehale/nvim-lua"><span class="inside">A Neovim setup written in Lua</span><span class="front"><b>nvim-lua</b><i></i></span></a><a class="drawer d-wallpaper-sorter" href="https://github.com/SarangVehale/wallpaper-sorter"><span class="inside">Sorts wallpapers into day and night folders</span><span class="front"><b>wallpaper-sorter</b><i></i></span></a></div>
+</section>
+<footer><a href="https://sarangvehale.github.io/portfolio/">research, papers and contact</a><a href="https://github.com/SarangVehale">source on github</a></footer>
+<script src="day.js"></script>
+<script src="workshop.js"></script>
 </body>
 </html>

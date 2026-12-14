@@ -1,0 +1,39 @@
+/* Below the street: the same blocks, under the ground. */
+.under { --earth: #2a1e19; --wood: #7a4f2e; --woodlit: #94623a; background: var(--earth); color: #f4ead9; padding-bottom: 3rem; }
+:root.night .under { --earth: #17111b; --wood: #52374a; --woodlit: #67465c; }
+.soil { display: block; width: 100%; height: 96px; image-rendering: pixelated; }
+.under .head { padding: 1.5rem 1.2rem 1.2rem; }
+.under .head h2 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1; letter-spacing: -.04em; }
+.under .head h2 i { font-style: normal; color: #ce5e32; }
+.under .head p { margin: .5rem 0 0; opacity: .85; }
+.bench { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; padding: 0 1.2rem 2rem; }
+.machine { background: #0f0c0b; border: 4px solid var(--wood); display: flex; flex-direction: column; }
+.machine button { position: relative; display: block; padding: .6rem; background: none; border: 0; border-bottom: 4px solid var(--wood); cursor: pointer; }
+.machine canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.machine button span { position: absolute; right: .5rem; top: .5rem; font: .72rem Mono, monospace; color: #f4ead9; border: 1px solid #f4ead988; padding: .1rem .5rem; }
+.machine button:hover span, .machine button:focus-visible span { background: #ce5e32; color: #0b0b0b; }
+.machine a { flex: 1; display: block; padding: .8rem 1rem 1rem; }
+.machine a:hover h3 { color: #ffb07f; }
+.machine h3 { margin: 0; font-size: 1.3rem; font-weight: 500; }
+.machine p { margin: .25rem 0 0; font-size: .92rem; opacity: .85; }
+
+.chest { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 1.2rem; padding: 10px; background: var(--wood); border-bottom: 14px solid var(--woodlit); }
+.drawer { position: relative; display: block; height: 8rem; overflow: hidden; background: #140e0b; color: #f4ead9; }
+.drawer .inside { position: absolute; inset: 0 0 3rem; display: flex; align-items: center; padding: .4rem .7rem; font-size: .84rem; line-height: 1.35; }
+.drawer .front { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; background: var(--woodlit); border: 2px solid #0006; transition: translate .35s cubic-bezier(.3, 1.3, .5, 1); }
+.drawer b { font: 500 .82rem Mono, monospace; background: #f4ead9; color: #22170f; padding: .25rem .5rem; max-width: 92%; overflow-wrap: anywhere; text-align: center; }
+.drawer i { width: 1.1rem; height: .5rem; background: #e8b25c; box-shadow: 0 3px #0005; }
+.drawer:hover .front, .drawer:focus-visible .front { translate: 0 calc(100% - 3rem); }
+.drawer:hover i, .drawer:focus-visible i { display: none; }
+.drawer:focus-visible { outline: 3px solid #ce5e32; outline-offset: 0; }
+:root.night .d-wallpaper-sorter .front { background: #ffd66b; box-shadow: 0 0 24px #ffd66b; }
+
+@media (max-width: 62rem) { .bench { grid-template-columns: repeat(2, minmax(0, 1fr)); } .chest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .bench { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 22rem) { .chest { grid-template-columns: minmax(0, 1fr); } }
+/* Nothing to hover with: every drawer stands open. */
+@media (hover: none) { .drawer .front { translate: 0 calc(100% - 3rem); } .drawer i { display: none; } }
+/* The label rides at the top of the pulled-out front, so the name stays in view. */
+.drawer:hover .front, .drawer:focus-visible .front { justify-content: flex-start; padding-top: .45rem; }
+@media (hover: none) { .drawer .front { justify-content: flex-start; padding-top: .45rem; } }
+@media (max-width: 36rem) { .drawer b { font-size: .7rem; max-width: 100%; padding: .25rem .3rem; white-space: nowrap; } }
