@@ -397,7 +397,8 @@
   }
   // A mark on the line at the visitor's own time.
   function markHere() {
-    $('#here').style.left = `calc(${(mine() / 1439).toFixed(4)} * (100% - 1.1rem) + 0.55rem)`;
+    // Held just inside the ends, so the label never pushes the page sideways.
+    $('#here').style.left = `clamp(1.1rem, calc(${(mine() / 1439).toFixed(4)} * (100% - 1.1rem) + 0.55rem), calc(100% - 1.1rem))`;
   }
   const go = (m) => { manual = null; minute = m; render(); };
   const mine = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
